@@ -2,6 +2,7 @@ pkgs:
 pkgs.mkShell rec {
   buildInputs = with pkgs; [
     pkg-config
+    openssl
     fontconfig
 
     libxcb
