@@ -34,4 +34,4 @@ flowchart BT
 | [03-roles.md](03-roles.md) | [spec/quint/roles/](quint/roles/roles.qnt) | `Authority` 与 `Worker` 关系、二分结果契约与不变量 |
 | [04-session.md](04-session.md) | [spec/quint/session/](quint/session/session.qnt)、[messages.proto](proto/beamlet/v1/messages.proto) | `RoleSession`、`SessionState`、`Announcement` 通告与本地租约 |
 | [05-routing.md](05-routing.md) | [spec/quint/routing/](quint/routing/routing.qnt)、[messages.proto](proto/beamlet/v1/messages.proto) | `Target` 零回退、定向 `Dispatch` 准入与多 `Attempt` 派发验收 |
-| [06-transport.md](06-transport.md) | — | 下游传输实现须满足的无状态投递、控制隔离与排空保证 |
+| [06-transport.md](06-transport.md) | — | 下游传输实现须满足的无协调状态边界、定向单次投递与排空保证 |
