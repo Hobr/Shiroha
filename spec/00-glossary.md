@@ -54,8 +54,8 @@
 | 术语 | 定义 | 边界 |
 | --- | --- | --- |
 | `RoleSession` | 持久角色标识与单次运行会话标识组成的角色会话身份 | 禁止按标识值大小或字典序推断会话新旧 |
-| `Presence` | `Worker` 发布的完整状态快照，含会话身份、固定能力集与当前状态 | 同一 `RoleSession` 内能力集固定不变，状态仅按 `Accepting` → `Draining` → `Offline` 单调推进 |
-| `PresenceState` | `Worker` 自报接收状态：`Accepting`（接收新派发中）、`Draining`（排空中）、`Offline`（已退出） | 失联标记由观察方按本地单调时钟另行判定；`Accepting` 不预留并发槽位 |
+| `SessionState` | `Worker` 会话自报的接收生命周期状态：`Accepting`（接收新派发中）、`Draining`（排空中）、`Offline`（已退出） | 同一 `RoleSession` 内仅按 `Accepting` → `Draining` → `Offline` 单调推进；失联由观察方按本地单调时钟另行判定，`Accepting` 不预留并发槽位 |
+| `Announcement` | `Worker` 发布的完整会话状态与能力通告，含 `RoleSession`、固定能力集与当前 `SessionState` | 同一 `RoleSession` 内能力集固定不变；用于登记会话、续期本地租约及通告排空退出 |
 
 ---
 

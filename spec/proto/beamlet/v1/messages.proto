@@ -5,15 +5,15 @@ package beamlet.v1;
 // Beamlet Authority 与 Worker 之间的跨角色逻辑消息契约, 与具体实现语言及传输后端无关.
 // 业务请求与结果载荷统一使用 bytes 表示任意不透明数据.
 
-// Worker 自报的接收状态; 失联状态由观察方按本地单调时钟另行判定.
-export enum PresenceState {
-  PRESENCE_STATE_UNSPECIFIED = 0;
+// Worker 会话自报的接收生命周期状态; 失联状态由观察方按本地单调时钟另行判定.
+export enum SessionState {
+  SESSION_STATE_UNSPECIFIED = 0;
   // 正在接收新派发, 不表示已预留执行槽位.
-  PRESENCE_STATE_ACCEPTING = 1;
+  SESSION_STATE_ACCEPTING = 1;
   // 已停止接收新派发, 正在完成已接收的在途任务.
-  PRESENCE_STATE_DRAINING = 2;
+  SESSION_STATE_DRAINING = 2;
   // 本会话已正常退出; 重启必须更换新的 session_id.
-  PRESENCE_STATE_OFFLINE = 3;
+  SESSION_STATE_OFFLINE = 3;
 }
 
 // 针对某个指定 Operation 的单次执行授权.
@@ -36,11 +36,11 @@ export message RoleSession {
   string session_id = 2;
 }
 
-// Worker 发布的完整状态快照; 同一 RoleSession 内 capabilities 固定不变, state 单调推进.
-export message Presence {
+// Worker 发布的完整会话状态与能力通告; 同一 RoleSession 内 capabilities 固定不变, state 单调推进.
+export message Announcement {
   RoleSession session = 1;
   repeated string capabilities = 2;
-  PresenceState state = 3;
+  SessionState state = 3;
 }
 
 // 不可变业务任务描述, 携带精确能力标识与不透明业务载荷.
